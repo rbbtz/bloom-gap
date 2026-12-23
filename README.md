@@ -4,7 +4,7 @@
 
 [Open the live page](https://rbbtz.github.io/bloom-gap/)
 
-![Bands showing when each plant blooms near New York City](docs/screenshot.png)
+![A garden bed with purple coneflower and black-eyed Susan in bloom](docs/screenshot.png)
 
 The bloom dates come from real sightings on iNaturalist, within 100 km of Prospect Park.
 
@@ -25,12 +25,21 @@ Garden centers sell what is in bloom, so people fill a garden with summer flower
 | Bloom bands | Shows the gap at a glance |
 | What to add next | Ranks plants by how many empty weeks each one fills |
 | Fewest plants that cover the season | Answers the question for someone with a small yard |
+| Move through the year | The bed grows, flowers and fades, so an empty April looks empty |
+| Two or three plants at once | One plant in flower is a thin plan if it dies |
+| What this garden leans on | Names the plant whose loss would open the most empty weeks |
+| Seed rack by month | Finds plants that flower when they are needed |
+| Printed list and shared link | Goes with you to the nursery |
 
 Three plants can cover the whole season: northern spicebush, red columbine and black-eyed Susan. A test tries every smaller set to confirm that nothing beats three.
 
 ## Where the data comes from
 
 I collected 9,236 records of plants marked as flowering. I looked up 33 plants and kept the 28 with at least 50 records. A script in `scripts/` downloads them again.
+
+## How the design works
+
+The gap is the point, so the page opens on it. The bed starts in April with nothing in flower and then moves into summer. Plants are chosen from a rack of seed packets, each drawn with its own flower shape and color. The drawings help tell plants apart and are not to scale.
 
 ## Decisions
 
