@@ -14,3 +14,8 @@ test('the fewest-plants answer covers the season, and no smaller set does', () =
   for (let n = 1; n < pick.length; n++) assert.ok(sets(n).every((s) => B.gaps(s).length), `${n} plants are enough`);
 });
 test('README numbers match the data', () => { const all = B.usable(D.plants); const five = all.filter((p) => ['Echinacea purpurea', 'Rudbeckia hirta', 'Asclepias tuberosa', 'Asclepias syriaca', 'Monarda fistulosa'].includes(p.latin)); assert.equal(all.length, 28); assert.deepEqual(B.gaps(five), [{ from: 14, to: 21 }]); assert.deepEqual(B.fewest(all).map((p) => p.name), ['northern spicebush', 'red columbine', 'black-eyed Susan']); });
+test('two in bloom at once: the answer holds every week, and no smaller set does', () => {
+  const all = [plant(1, 14, 25), plant(2, 14, 30), plant(3, 24, 44), plant(4, 28, 44), plant(5, 14, 44), plant(6, 20, 35)], pick = B.fewest(all, 2), ok = (s) => B.coverage(s).every((c) => c.count >= 2);
+  assert.ok(ok(pick)); for (let m = 0; m < 64; m++) { const s = all.filter((_, i) => (m >> i) & 1); if (s.length < pick.length) assert.ok(!ok(s)); }
+});
+test('losing the only early plant opens the weeks it covered alone', () => { const [worst] = B.losses([plant(1, 14, 20), plant(2, 19, 44)]); assert.equal(worst.plant.id, 2); assert.equal(worst.weeks, 24); assert.deepEqual(B.losses([plant(1, 14, 44), plant(2, 14, 44)]).map((l) => l.weeks), [0, 0]); });
