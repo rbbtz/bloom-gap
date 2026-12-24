@@ -41,7 +41,7 @@ I collected 9,236 records of plants marked as flowering. I looked up 33 plants a
 
 ## How the design works
 
-The gap is the point, so the page opens on it. The bed starts in April with nothing in flower and then moves into summer. Plants are chosen from a rack of seed packets, each drawn with its own flower shape and color. The drawings help tell plants apart and are not to scale.
+The gap is the point, so the page opens on it. The bed starts in April with nothing in flower and then moves into summer. Every plant is built from circles, half circles, quarter circles and triangles on a flat sky that changes with the season. The seed packets use the same shapes, set as one tiled sheet. The drawings help tell plants apart and are not to scale.
 
 ## Decisions
 
