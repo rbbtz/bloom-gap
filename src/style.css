@@ -1,11 +1,11 @@
-/* A garden bed seen from the path, then a rack of seed packets. The sky color follows the season. */
+/* A garden cut from colored paper: circles, half circles and triangles on flat season colors, with seed packets set as one tiled sheet. */
 :root {
-  --ink: #17301f;
-  --soft: #4f6656;
-  --leaf: #1d5a3c;
-  --line: #cfdccf;
-  --gap: #d8432a;
-  --sky: #d9ebf0;
+  --ink: #111;
+  --soft: #4c4c4c;
+  --leaf: #075c3b;
+  --line: #111;
+  --gap: #e3202b;
+  --sky: #8fd3ff;
   color-scheme: light;
 }
 * {
@@ -19,7 +19,7 @@ body {
   color: var(--ink);
   background: #fff;
   font:
-    400 18px / 1.5 "Nunito Sans",
+    400 18px / 1.5 Figtree,
     system-ui,
     sans-serif;
 }
@@ -31,8 +31,9 @@ p {
 h1,
 h2,
 .packet b {
-  font-family: Caprasimo, Georgia, serif;
-  font-weight: 400;
+  font-family: Unbounded, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 button,
 input,
@@ -55,14 +56,16 @@ select {
   z-index: 1;
 }
 .name {
-  font-family: Caprasimo, serif;
-  font-size: 21px;
+  font-family: Unbounded, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.03em;
 }
 h1 {
-  font-size: clamp(38px, 6vw, 86px);
-  line-height: 0.98;
-  margin: 20px 0 12px;
-  max-width: 16ch;
+  font-size: clamp(34px, 5.4vw, 80px);
+  line-height: 1;
+  margin: 20px 0 14px;
+  max-width: 14ch;
   text-wrap: balance;
 }
 #sub {
@@ -73,21 +76,21 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: -90px;
+  margin-top: -60px;
 }
 .year {
-  background: #4a3526;
+  background: var(--ink);
   color: #fff;
-  padding: 8px clamp(16px, 4vw, 60px) 22px;
+  padding: 14px clamp(16px, 4vw, 60px) 24px;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 4px 28px;
   align-items: center;
 }
 .year button {
-  background: #f2c230;
-  border-color: #f2c230;
-  color: #2a1c10;
+  background: #ffd400;
+  border-color: #ffd400;
+  color: #111;
 }
 .slide {
   position: relative;
@@ -99,18 +102,18 @@ h1 {
   margin: 0 8px;
 }
 #strip i {
-  height: 16px;
-  background: #7fb069;
-  border-right: 1px solid #4a3526;
+  height: 18px;
+  background: #13984f;
+  border-right: 2px solid var(--ink);
 }
 #strip i.zero {
-  background: #ff6a4d;
+  background: #ff4438;
 }
 #strip i.off {
-  background: #6b5343;
+  background: #4a4a4a;
 }
 #strip i.thin {
-  background: #c5cf6a;
+  background: #ffd400;
 }
 #months span {
   font-size: 15px;
@@ -120,7 +123,7 @@ h1 {
   display: block;
   width: 100%;
   margin: 6px 0 2px;
-  accent-color: #f2c230;
+  accent-color: #ffd400;
   height: 22px;
 }
 #now {
@@ -138,8 +141,8 @@ main section {
   margin-top: 52px;
 }
 h2 {
-  font-size: 34px;
-  line-height: 1.1;
+  font-size: clamp(25px, 2.7vw, 36px);
+  line-height: 1.08;
 }
 .note {
   color: var(--soft);
@@ -161,16 +164,17 @@ h2 {
   font-weight: 700;
 }
 select {
-  padding: 8px 10px;
-  border: 2px solid var(--leaf);
-  border-radius: 4px;
+  padding: 9px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
   background: #fff;
 }
 #suggest {
   grid-column: 1 / 3;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  border-left: 3px solid var(--ink);
+  border-top: 3px solid var(--ink);
 }
 .buttons {
   grid-column: 1 / 3;
@@ -180,15 +184,15 @@ select {
   align-items: center;
 }
 button {
-  border: 2px solid var(--leaf);
-  border-radius: 4px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
   background: #fff;
-  padding: 8px 16px;
+  padding: 9px 17px;
   font-weight: 700;
   cursor: pointer;
 }
 .buttons button:hover {
-  background: #e4efe2;
+  background: #ffd400;
 }
 .scroll {
   overflow-x: auto;
@@ -208,8 +212,8 @@ button {
   padding-right: 10px;
 }
 .row i {
-  height: 24px;
-  background: #eef4ec;
+  height: 26px;
+  background: #eee;
 }
 .row i.on {
   background: var(--c);
@@ -227,32 +231,36 @@ button {
 }
 #list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 20px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  gap: 0;
+  border: 3px solid var(--ink);
+  border-width: 3px 0 0 3px;
 }
 .packet {
   display: flex;
   flex-direction: column;
   text-align: left;
-  padding: 0 0 12px;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
+  padding: 0 0 14px;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  border-radius: 0;
   background: #fff;
   color: var(--ink);
   position: relative;
   width: 100%;
-  clip-path: polygon(0 8px, 4% 0, 96% 0, 100% 8px, 100% 100%, 0 100%);
 }
 .packet canvas {
   width: 100%;
   height: auto;
   background: var(--bg);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
 }
 .packet b {
-  font-size: 20px;
-  line-height: 1.08;
-  padding: 10px 12px 2px;
+  font-size: 17px;
+  line-height: 1.12;
+  padding: 12px 12px 4px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .packet em,
 .packet small {
@@ -267,7 +275,7 @@ button {
   margin-top: 5px;
 }
 .packet[aria-pressed="true"] {
-  background: var(--leaf);
+  background: var(--ink);
   color: #fff;
 }
 .packet[aria-pressed="true"] em,
@@ -277,20 +285,20 @@ button {
 .packet[aria-pressed="true"]::after {
   content: "Planted";
   position: absolute;
-  top: 12px;
+  top: 0;
   right: 0;
-  background: #f2c230;
-  color: #2a1c10;
+  background: #111;
+  color: #fff;
   font-size: 15px;
-  padding: 2px 10px;
+  padding: 3px 11px;
 }
 .packet:hover canvas {
-  filter: brightness(1.05);
+  filter: saturate(1.25);
 }
 footer {
   color: var(--soft);
   font-size: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
   margin-top: 56px;
   padding: 20px 0 40px;
 }

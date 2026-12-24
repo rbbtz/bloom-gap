@@ -70,12 +70,12 @@
     };
   };
   const SKY = [
-    [10, [216, 226, 232]],
-    [16, [214, 235, 236]],
-    [24, [196, 231, 241]],
-    [32, [250, 236, 196]],
-    [40, [250, 217, 178]],
-    [48, [216, 214, 220]],
+    [10, [199, 214, 226]],
+    [16, [150, 214, 255]],
+    [24, [122, 200, 255]],
+    [32, [255, 214, 120]],
+    [40, [255, 160, 108]],
+    [48, [205, 200, 214]],
   ];
   function sky(w) {
     let k = 0;
@@ -99,16 +99,11 @@
       spots = order.map((_, i) => i).sort((a, b) => ((a * 7) % n) - ((b * 7) % n) || a - b);
     const copies = Math.max(1, Math.min(3, Math.floor(13 / n))),
       slots = n * copies;
-    g.fillStyle = '#4a3526';
-    g.beginPath();
-    g.moveTo(0, base - 6);
-    for (let x = 0; x <= c.width; x += 40) g.lineTo(x, base - 8 - 4 * Math.sin(x * 0.02));
-    g.lineTo(c.width, c.height);
-    g.lineTo(0, c.height);
-    g.fill();
+    g.fillStyle = '#111111';
+    g.fillRect(0, base, c.width, c.height - base);
     order.forEach((p, i) => {
       for (let k = 0; k < copies; k++)
-        D.plant(g, p.name, ((spots[i] + k * n + 0.5) / slots) * (c.width - 120) + 60, base, 430, state(p, w));
+        D.plant(g, p.name, ((spots[i] + k * n + 0.5) / slots) * (c.width - 120) + 60, base, 520, state(p, w));
     });
     const on = plants.filter((p) => B.inBloom(p, w));
     c.setAttribute(
@@ -124,11 +119,11 @@
   function packet(p, note) {
     const b = el('button', null, 'packet'),
       c = el('canvas'),
-      light = ['#ffffff', '#f4f1e4', '#f7f3ea', '#f1f1ea', '#e9e9e2'].includes(D.LOOK[p.name]?.[2]);
+      light = D.LOOK[p.name]?.[2] === '#ffffff';
     b.type = 'button';
     c.width = 300;
     c.height = 200;
-    b.style.setProperty('--bg', light ? '#8db5a1' : ['#f7e3a8', '#cfe3ea', '#f6d3c6', '#dfe8c8'][p.id % 4]);
+    b.style.setProperty('--bg', light ? '#ff6a4d' : ['#ffe9a8', '#bfe3ff', '#ffd0dc', '#d3f0dc'][p.id % 4]);
     D.icon(c, p.name);
     b.append(
       c,
@@ -210,15 +205,8 @@
             c.className = 'on';
             c.style.setProperty(
               '--c',
-              {
-                '#ffffff': '#a9b8a4',
-                '#f4f1e4': '#a9b8a4',
-                '#f7f3ea': '#a9b8a4',
-                '#f1f1ea': '#a9b8a4',
-                '#e9e9e2': '#a9b8a4',
-              }[D.LOOK[p.name]?.[2]] ||
-                D.LOOK[p.name]?.[2] ||
-                '#6f9a78',
+              // White flowers get a gray band so they show on the white page.
+              (D.LOOK[p.name]?.[2] || '#13984f').replace('#ffffff', '#9a9a9a'),
             );
             c.style.setProperty('--o', 0.4 + 0.6 * (p.weeks[w - 1] / top));
             c.title = `${name(p)}, week of ${date(w)}: ${p.weeks[w - 1]} sightings`;
